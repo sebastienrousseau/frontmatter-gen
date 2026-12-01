@@ -31,6 +31,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   ariel-os, embark-studios, fermyon, isrg and zcash audit sets. Until
   the maintainer certifies the eight bumped crate versions, `cargo vet`
   fails on them; no exemption or trust entry is added in their place.
+- Codecov coverage is measured with tarpaulin's `llvm` engine
+  (`coverage-engine: llvm`, sebastienrousseau/pipelines#28). The default
+  `ptrace` engine started counting two `impl` header lines in
+  `src/error.rs` after this release's dependency bumps and reported
+  99.81% with no source change; `llvm` measures 100%.
 
 ## [0.0.17] - 2026-11-07
 

@@ -10,11 +10,16 @@ concurrency:
 
 jobs:
   ci:
-    uses: sebastienrousseau/pipelines/.github/workflows/rust-ci.yml@main
+    # feat/v0.0.5 until sebastienrousseau/pipelines#28 merges, then main.
+    uses: sebastienrousseau/pipelines/.github/workflows/rust-ci.yml@feat/v0.0.5
     with:
       rust-version: 'stable'
       run-coverage: true
       coverage-exclude: 'fuzz/*'
+      # tarpaulin's ptrace engine counted two impl headers in
+      # src/error.rs after a dependency-only change (#76); llvm's
+      # source-based counts do not move with codegen.
+      coverage-engine: llvm
     secrets:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
