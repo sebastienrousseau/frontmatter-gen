@@ -36,6 +36,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `ptrace` engine started counting two `impl` header lines in
   `src/error.rs` after this release's dependency bumps and reported
   99.81% with no source change; `llvm` measures 100%.
+- `noyalib` 0.0.64 (exact pin), `anyhow` 1.0.105, `toml` 1.2.3, `clap`
+  4.6.10 and `env_logger` 0.11.12 (which moves the dev-only `jiff` to
+  1.0), and `taiki-e/install-action` 2.90.11, from Dependabot (#79,
+  #81, #82). `supply-chain/imports.lock` is regenerated; the crates
+  no imported audit or existing trust entry covers wait on the
+  maintainer's trust decisions.
 
 ## [0.0.17] - 2026-11-07
 

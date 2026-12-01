@@ -717,12 +717,26 @@ who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 criteria = "safe-to-deploy"
 delta = "0.1.6 -> 0.1.8"
 
+[[trusted.anyhow]]
+criteria = "safe-to-deploy"
+user-id = 3618 # David Tolnay (dtolnay)
+start = "2019-10-05"
+end = "2027-12-01"
+notes = "Maintainer's trust decision (2026-12-01): publisher dtolnay."
+
 [[trusted.clap]]
 criteria = "safe-to-deploy"
 user-id = 6743 # Ed Page (epage)
 start = "2021-12-08"
 end = "2027-11-25"
 notes = "Maintainer's trust decision (2026-11-25): publisher epage."
+
+[[trusted.clap_builder]]
+criteria = "safe-to-deploy"
+user-id = 6743 # Ed Page (epage)
+start = "2023-03-28"
+end = "2027-12-01"
+notes = "Maintainer's trust decision (2026-12-01): publisher epage."
 
 [[trusted.clap_derive]]
 criteria = "safe-to-deploy"
@@ -743,6 +757,13 @@ user-id = 186843 # Sebastien Rousseau (sebastienrousseau)
 start = "2023-02-05"
 end = "2027-07-26"
 notes = "Same-author crate."
+
+[[trusted.env_logger]]
+criteria = "safe-to-run"
+user-id = 6743 # Ed Page (epage)
+start = "2022-11-24"
+end = "2027-12-01"
+notes = "Maintainer's trust decision (2026-12-01): publisher epage."
 
 [[trusted.euxis-commons]]
 criteria = "safe-to-deploy"
@@ -812,6 +833,27 @@ criteria = "safe-to-deploy"
 user-id = 1139 # Manish Goregaokar (Manishearth)
 start = "2022-01-31"
 end = "2027-11-05"
+
+[[trusted.jiff]]
+criteria = "safe-to-run"
+trusted-publisher = "github:BurntSushi/jiff"
+start = "2026-11-02"
+end = "2027-12-01"
+notes = "Maintainer's trust decision (2026-12-01): publisher github:BurntSushi/jiff."
+
+[[trusted.jiff-core]]
+criteria = "safe-to-run"
+trusted-publisher = "github:BurntSushi/jiff"
+start = "2026-11-02"
+end = "2027-12-01"
+notes = "Maintainer's trust decision (2026-12-01): publisher github:BurntSushi/jiff."
+
+[[trusted.jiff-static]]
+criteria = "safe-to-run"
+trusted-publisher = "github:BurntSushi/jiff"
+start = "2026-11-02"
+end = "2027-12-01"
+notes = "Maintainer's trust decision (2026-12-01): publisher github:BurntSushi/jiff."
 
 [[trusted.litemap]]
 criteria = "safe-to-deploy"
@@ -900,6 +942,13 @@ user-id = 6743 # Ed Page (epage)
 start = "2022-10-21"
 end = "2027-11-25"
 notes = "Maintainer's trust decision (2026-11-25): publisher epage."
+
+[[trusted.toml_parser]]
+criteria = "safe-to-deploy"
+user-id = 6743 # Ed Page (epage)
+start = "2025-07-08"
+end = "2027-12-01"
+notes = "Maintainer's trust decision (2026-12-01): publisher epage."
 
 [[trusted.toml_writer]]
 criteria = "safe-to-deploy"
