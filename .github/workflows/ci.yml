@@ -10,8 +10,7 @@ concurrency:
 
 jobs:
   ci:
-    # feat/v0.0.5 until sebastienrousseau/pipelines#28 merges, then main.
-    uses: sebastienrousseau/pipelines/.github/workflows/rust-ci.yml@feat/v0.0.5
+    uses: sebastienrousseau/pipelines/.github/workflows/rust-ci.yml@main
     with:
       rust-version: 'stable'
       run-coverage: true
