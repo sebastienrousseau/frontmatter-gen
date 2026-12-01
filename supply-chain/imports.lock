@@ -5,6 +5,10 @@
 version = "0.0.17"
 audited_as = "0.0.12"
 
+[[unpublished.frontmatter-gen]]
+version = "0.0.18"
+audited_as = "0.0.12"
+
 [[publisher.anyhow]]
 version = "1.0.105"
 when = "2026-11-23"
