@@ -5,7 +5,7 @@ All notable changes to `frontmatter-gen` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.0.18] - 2026-12-01
 
 ### Security
 
@@ -28,9 +28,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `uuid` 1.29.0 to 1.29.2 delta audit, are removed. They were recorded
   by an assistant, the audit under the maintainer's name, without the
   maintainer's review. The repository now also imports the actix,
-  ariel-os, embark-studios, fermyon, isrg and zcash audit sets. Until
-  the maintainer certifies the eight bumped crate versions, `cargo vet`
-  fails on them; no exemption or trust entry is added in their place.
+  ariel-os, embark-studios, fermyon, isrg and zcash audit sets. The
+  maintainer then recorded trust decisions for the bumped crates' publishers
+  (epage, Manishearth, `github:rust-lang/log`, dtolnay, sunfishcode,
+  KodrAus); no exemption is added.
 - Codecov coverage is measured with tarpaulin's `llvm` engine
   (`coverage-engine: llvm`, sebastienrousseau/pipelines#28). The default
   `ptrace` engine started counting two `impl` header lines in
@@ -39,9 +40,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `noyalib` 0.0.64 (exact pin), `anyhow` 1.0.105, `toml` 1.2.3, `clap`
   4.6.10 and `env_logger` 0.11.12 (which moves the dev-only `jiff` to
   1.0), and `taiki-e/install-action` 2.90.11, from Dependabot (#79,
-  #81, #82). `supply-chain/imports.lock` is regenerated; the crates
-  no imported audit or existing trust entry covers wait on the
-  maintainer's trust decisions.
+  #81, #82). `supply-chain/imports.lock` is regenerated, and the
+  maintainer's trust decisions cover the seven crates nothing else did:
+  dtolnay (`anyhow`), epage (`clap_builder`, `toml_parser`, and
+  `env_logger` at safe-to-run) and `github:BurntSushi/jiff` (`jiff`,
+  `jiff-core`, `jiff-static` at safe-to-run).
+- `fuzz/Cargo.lock` follows the `noyalib` 0.0.64 pin; it still
+  recorded 0.0.63.
 
 ## [0.0.17] - 2026-11-07
 
