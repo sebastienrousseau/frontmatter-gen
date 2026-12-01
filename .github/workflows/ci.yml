@@ -15,6 +15,10 @@ jobs:
       rust-version: 'stable'
       run-coverage: true
       coverage-exclude: 'fuzz/*'
+      # tarpaulin's ptrace engine counted two impl headers in
+      # src/error.rs after a dependency-only change (#76); llvm's
+      # source-based counts do not move with codegen.
+      coverage-engine: llvm
     secrets:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 
