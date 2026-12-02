@@ -62,7 +62,7 @@
 
 ```toml
 [dependencies]
-frontmatter-gen = "0.0.18"
+frontmatter-gen = "0.0.19"
 ```
 
 Or from the command line:

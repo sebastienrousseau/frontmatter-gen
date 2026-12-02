@@ -9,6 +9,10 @@ audited_as = "0.0.12"
 version = "0.0.18"
 audited_as = "0.0.12"
 
+[[unpublished.frontmatter-gen]]
+version = "0.0.19"
+audited_as = "0.0.18"
+
 [[publisher.anyhow]]
 version = "1.0.105"
 when = "2026-11-23"
@@ -78,8 +82,8 @@ user-login = "Manishearth"
 user-name = "Manish Goregaokar"
 
 [[publisher.frontmatter-gen]]
-version = "0.0.12"
-when = "2026-10-09"
+version = "0.0.18"
+when = "2026-12-01"
 user-id = 186843
 user-login = "sebastienrousseau"
 user-name = "Sebastien Rousseau"
