@@ -261,9 +261,8 @@ pub fn extract(content: &str) -> Result<(Frontmatter, &str)> {
     let options = ParseOptions::from_env();
     validate_input(content, &options)?;
 
-    let (raw_frontmatter, remaining_content) =
-        extract_raw_frontmatter(content)?;
-    let format = detect_format(raw_frontmatter)?;
+    let (raw_frontmatter, remaining_content, format) =
+        extractor::extract_fenced(content)?;
     let frontmatter = parse(raw_frontmatter, format)?;
 
     Ok((frontmatter, remaining_content))
