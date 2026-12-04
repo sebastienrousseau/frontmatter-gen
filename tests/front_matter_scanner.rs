@@ -159,3 +159,27 @@ fn body_keeps_its_own_horizontal_rules() {
     );
     assert_eq!(body, "A\n\n---\n\nB");
 }
+
+#[test]
+fn yaml_fence_parses_as_yaml_whatever_the_values_hold() {
+    // `{` and `=` in values made the old guess pick TOML.
+    let content =
+        "---\ntitle: Cipher\nfaq: \"H = n\"\njs: \"`{s}`\"\n---\nBody";
+    let (fm, body) =
+        frontmatter_gen::extract(content).expect("YAML parses");
+    assert_eq!(fm.get("faq").and_then(|v| v.as_str()), Some("H = n"));
+    assert_eq!(body, "Body");
+}
+
+#[test]
+fn toml_fence_parses_as_toml_whatever_the_values_hold() {
+    // A `:` in a URL and no `{` made the old guess pick YAML.
+    let content = "+++\ntitle = \"Home\"\nurl = \"https://example.com\"\n+++\nBody";
+    let (fm, body) =
+        frontmatter_gen::extract(content).expect("TOML parses");
+    assert_eq!(
+        fm.get("url").and_then(|v| v.as_str()),
+        Some("https://example.com")
+    );
+    assert_eq!(body, "Body");
+}

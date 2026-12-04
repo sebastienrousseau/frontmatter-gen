@@ -5,6 +5,21 @@ All notable changes to `frontmatter-gen` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.0.19] - Unreleased
+
+### Fixed
+
+- `extract` takes the front matter format from its fence: `---` is
+  YAML, `+++` is TOML, a leading `{` is JSON. It used to guess from the
+  block's text, so a YAML block whose values hold `{` and `=` (for
+  example `faq: "H = n"` with a code sample `{s}`) failed as TOML, and
+  a TOML block holding a URL failed as YAML. Such pages now parse; ssg
+  no longer logs a TOML error for them before falling back.
+- `detect_format`, for a block whose fence is not known, judges the
+  first line that is not blank or a comment: a `[table]` header or a
+  key ending in `=` is TOML, a key ending in `:` is YAML. It no longer
+  reads values, and it accepts a leading comment line.
+
 ## [0.0.18] - 2026-12-01
 
 ### Security

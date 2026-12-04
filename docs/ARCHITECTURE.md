@@ -39,7 +39,9 @@ The two halves are deliberately separate.
 **`extractor.rs`** answers "where is the front matter and what format is
 it?" without parsing it. `extract_raw_frontmatter` finds a `---` or
 `+++` fence or a leading JSON object and returns the raw block plus the
-remaining body; `detect_format` inspects the block. Splitting this out
+remaining body. `extract` takes the format from the fence; for a
+block whose fence is not known, `detect_format` judges the first line
+that is not blank or a comment by how its key ends. Splitting this out
 means a caller can see the format before committing to a parse, and the
 body is always a slice of the input rather than a rebuilt string.
 

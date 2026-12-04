@@ -62,7 +62,7 @@
 
 ```toml
 [dependencies]
-frontmatter-gen = "0.0.18"
+frontmatter-gen = "0.0.19"
 ```
 
 Or from the command line:
@@ -153,7 +153,8 @@ Three shapes are recognised:
 | TOML | `+++` … `+++` | `title = "Hello"` |
 | JSON | a `{ … }` object at the top of the file | `{"title": "Hello"}` |
 
-Detection is automatic and the body is returned as a **slice of the
+The fence decides the format, so a YAML value may hold `=` or `{` and
+a TOML value may hold `:`. The body is returned as a **slice of the
 input**, never a rebuilt string.
 
 ---

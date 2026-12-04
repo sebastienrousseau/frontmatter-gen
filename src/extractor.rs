@@ -41,14 +41,28 @@ pub(crate) use scan::{fenced_block, Fenced};
 pub fn extract_raw_frontmatter(
     content: &str,
 ) -> Result<(&str, &str), Error> {
-    for (fence, format) in [("---", "YAML"), ("+++", "TOML")] {
+    let (raw, body, _) = extract_fenced(content)?;
+    Ok((raw, body))
+}
+
+/// Like [`extract_raw_frontmatter`], and also returns the format the
+/// fence names: `---` is YAML, `+++` is TOML, a leading `{` is JSON.
+/// The fence is authoritative; guessing from the block's text cannot
+/// tell `faq: "H = n"` (YAML) from `url = "https://x"` (TOML).
+pub(crate) fn extract_fenced(
+    content: &str,
+) -> Result<(&str, &str, Format), Error> {
+    for (fence, format, name) in
+        [("---", Format::Yaml, "YAML"), ("+++", Format::Toml, "TOML")]
+    {
         match fenced_block(content, fence) {
             Fenced::Found { raw, body_offset } => {
-                return Ok((raw, content[body_offset..].trim_start()));
+                let body = content[body_offset..].trim_start();
+                return Ok((raw, body, format));
             }
             Fenced::Unterminated => {
                 return Err(Error::ExtractionError(format!(
-                    "unterminated {format} front matter: no closing `{fence}` line"
+                    "unterminated {name} front matter: no closing `{fence}` line"
                 )));
             }
             Fenced::None => {}
@@ -56,7 +70,11 @@ pub fn extract_raw_frontmatter(
     }
 
     let (start, end) = json_span(content)?;
-    Ok((&content[start..end], content[end..].trim_start()))
+    Ok((
+        &content[start..end],
+        content[end..].trim_start(),
+        Format::Json,
+    ))
 }
 
 /// Extracts JSON frontmatter from the content by detecting balanced curly braces (`{}`).
@@ -152,7 +170,11 @@ fn skip_json_string(chars: &mut std::str::CharIndices<'_>) {
 /// Detects the format of the extracted frontmatter.
 ///
 /// This function analyzes the raw frontmatter and determines whether it is in YAML,
-/// TOML, or JSON format by examining the structure of the data.
+/// TOML, or JSON format by examining the structure of the data: a leading
+/// `---` or `{`, else the first line that is not blank or a comment, by
+/// whether its key ends in `:` (YAML) or `=` (TOML) or it is a `[table]`
+/// header (TOML). Callers that saw the fence should trust the fence;
+/// [`crate::extract`] does.
 ///
 /// # Arguments
 ///
@@ -188,18 +210,36 @@ pub fn detect_format(raw_frontmatter: &str) -> Result<Format, Error> {
         return Ok(Format::Json);
     }
 
-    // Check for YAML-like structure
-    if trimmed.contains(':') && !trimmed.contains('{') {
-        return Ok(Format::Yaml);
-    }
+    // Otherwise the first line that is neither blank nor a comment
+    // decides: a `[table]` header or a key followed by `=` is TOML, a
+    // key followed by `:` is YAML. Values are never looked at, since
+    // either format may hold any character there.
+    trimmed
+        .lines()
+        .map(str::trim)
+        .find(|line| !line.is_empty() && !line.starts_with('#'))
+        .and_then(line_format)
+        .ok_or(Error::InvalidFormat)
+}
 
-    // Check for TOML-like structure
-    if trimmed.contains('=') {
-        return Ok(Format::Toml);
+/// The format a first significant line belongs to, judged by what
+/// ends its key: the first `:` or `=` outside a quoted key.
+fn line_format(line: &str) -> Option<Format> {
+    if line.starts_with('[') {
+        return Some(Format::Toml);
     }
-
-    // Default to an error if none of the formats match
-    Err(Error::InvalidFormat)
+    let mut quote = None;
+    for ch in line.chars() {
+        match (quote, ch) {
+            (Some(q), c) if c == q => quote = None,
+            (Some(_), _) => {}
+            (None, '"' | '\'') => quote = Some(ch),
+            (None, ':') => return Some(Format::Yaml),
+            (None, '=') => return Some(Format::Toml),
+            (None, _) => {}
+        }
+    }
+    None
 }
 
 /// Extracts frontmatter enclosed by the given start and end delimiters.
@@ -394,6 +434,42 @@ Actual content starts here"#;
             let content = r#"{ "title": "Example" }"#;
             let result = detect_format(content).unwrap();
             assert_eq!(result, Format::Json);
+        }
+
+        #[test]
+        fn yaml_with_braces_and_equals_in_values_is_yaml() {
+            // A YAML value may hold `{` and `=` (code, formulas).
+            let content =
+                "title: Cipher\nfaq: \"H = n\"\njs: \"`{s}`\"";
+            assert_eq!(detect_format(content).unwrap(), Format::Yaml);
+        }
+
+        #[test]
+        fn toml_with_a_colon_in_a_value_is_toml() {
+            let content =
+                "title = \"Home\"\nurl = \"https://example.com\"";
+            assert_eq!(detect_format(content).unwrap(), Format::Toml);
+        }
+
+        #[test]
+        fn toml_starting_with_a_table_header_is_toml() {
+            let content =
+                "# comment\n[extra]\nurl = \"https://example.com\"";
+            assert_eq!(detect_format(content).unwrap(), Format::Toml);
+        }
+
+        #[test]
+        fn a_colon_or_equals_inside_a_quoted_key_is_skipped() {
+            let toml = "\"a:b\" = 1";
+            assert_eq!(detect_format(toml).unwrap(), Format::Toml);
+            let yaml = "'a=b': 1";
+            assert_eq!(detect_format(yaml).unwrap(), Format::Yaml);
+        }
+
+        #[test]
+        fn yaml_starting_with_a_comment_is_yaml() {
+            let content = "# note: = {\ntitle: Example";
+            assert_eq!(detect_format(content).unwrap(), Format::Yaml);
         }
 
         #[test]
