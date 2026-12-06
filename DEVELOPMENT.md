@@ -110,8 +110,9 @@ and `dtt` pins, `CITATION.cff`, the `CHANGELOG.md` heading and every
 install snippet. Tags are signed (`git tag -s vX.Y.Z`); the key is in
 [`KEYS.asc`](KEYS.asc).
 
-Publishing to crates.io is manual (`cargo publish` from the tagged
-commit); the repository has no tag-triggered release workflow yet.
+Publishing to crates.io is done by `.github/workflows/release.yml`
+when the tag is pushed, authenticated with crates.io Trusted
+Publishing; nobody runs `cargo publish` by hand.
 
 ## House rules
 
