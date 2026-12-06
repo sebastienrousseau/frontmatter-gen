@@ -5,6 +5,16 @@ All notable changes to `frontmatter-gen` are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- **The API docs at doc.frontmatter-gen.com are served by Cloudflare
+  Workers** instead of GitHub Pages, through the shared `docs.yml` with
+  `host: cloudflare`. `/` and `/frontmatter_gen` answer with a 301 to
+  `/frontmatter_gen/index.html`, every page gets security headers, and a
+  missing page gets a 404 status.
+
 ## [0.0.19] - Unreleased
 
 ### Added
