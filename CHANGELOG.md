@@ -9,11 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- **The API docs at doc.frontmatter-gen.com are served by Cloudflare
+- **The API docs are served by Cloudflare
   Workers** instead of GitHub Pages, through the shared `docs.yml` with
   `host: cloudflare`. `/` and `/frontmatter_gen` answer with a 301 to
   `/frontmatter_gen/index.html`, every page gets security headers, and a
   missing page gets a 404 status.
+- **The API docs move to docs.frontmatter-gen.com**, the `docs.` host
+  every project's documentation now uses. doc.frontmatter-gen.com
+  answers with a 301 to the same path on docs.frontmatter-gen.com.
 
 ## [0.0.19] - Unreleased
 

@@ -27,7 +27,7 @@ jobs:
     with:
       language: rust
 
-  # main deploys doc.frontmatter-gen.com on Cloudflare Workers; any other
+  # main deploys docs.frontmatter-gen.com on Cloudflare Workers; any other
   # pushed branch deploys a workers.dev preview; pull requests only build.
   docs:
     # docs.yml's GitHub Pages job asks for pages and id-token write, and
@@ -43,5 +43,5 @@ jobs:
       type: rust
       redirect-crate: frontmatter-gen
       host: cloudflare
-      domain: doc.frontmatter-gen.com
+      domain: docs.frontmatter-gen.com
     secrets: inherit
