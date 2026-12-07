@@ -295,9 +295,9 @@ dependencies = [
 
 [[package]]
 name = "dtt"
-version = "0.0.11"
+version = "0.0.15"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d3ad961df245c82bc67098f5bd69640d3194a081df8f0f5df1f017db4a05292a"
+checksum = "e3e6ee3a3cc70e206db45d0ed5b6c49a00ffc8ddcdcb0603e5ce30a72a499bb2"
 dependencies = [
  "pastey",
  "serde",
