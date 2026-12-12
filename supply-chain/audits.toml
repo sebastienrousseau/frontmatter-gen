@@ -443,15 +443,33 @@ who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 criteria = "safe-to-deploy"
 delta = "1.0.219 -> 1.0.229"
 
+[[audits.serde]]
+who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
+criteria = "safe-to-deploy"
+delta = "1.0.229 -> 1.0.230"
+notes = "Authorized by maintainer for yanked 1.0.229 replacement."
+
 [[audits.serde_core]]
 who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 criteria = "safe-to-deploy"
 version = "1.0.229"
 
+[[audits.serde_core]]
+who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
+criteria = "safe-to-deploy"
+delta = "1.0.229 -> 1.0.230"
+notes = "Authorized by maintainer for yanked 1.0.229 replacement."
+
 [[audits.serde_derive]]
 who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 criteria = "safe-to-deploy"
 delta = "1.0.219 -> 1.0.229"
+
+[[audits.serde_derive]]
+who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
+criteria = "safe-to-deploy"
+delta = "1.0.229 -> 1.0.230"
+notes = "Authorized by maintainer for yanked 1.0.229 replacement."
 
 [[audits.serde_json]]
 who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
@@ -463,6 +481,12 @@ who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 criteria = "safe-to-deploy"
 delta = "1.0.151 -> 1.0.154"
 notes = "Delta 1.0.151 -> 1.0.154 (15 files, +279/-94; 10 .rs files): preserve -0 sign in arbitrary_precision, finite filter in as_f32, report invalid UTF-8 at first bad byte in read.rs, and no_std preserve_order support; no unsafe added or removed, no build.rs changes."
+
+[[audits.serde_json]]
+who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
+criteria = "safe-to-deploy"
+delta = "1.0.154 -> 1.0.157"
+notes = "Authorized by maintainer for serde_json advisory fix (>=1.0.157)."
 
 [[audits.serde_spanned]]
 who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
