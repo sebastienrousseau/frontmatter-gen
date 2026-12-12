@@ -1017,3 +1017,27 @@ criteria = "safe-to-deploy"
 user-id = 1139 # Manish Goregaokar (Manishearth)
 start = "2021-12-11"
 end = "2027-11-05"
+
+[[audits.serde]]
+who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
+criteria = "safe-to-deploy"
+delta = "1.0.229 -> 1.0.230"
+notes = "Authorized by maintainer for yanked 1.0.229 replacement."
+
+[[audits.serde_core]]
+who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
+criteria = "safe-to-deploy"
+delta = "1.0.229 -> 1.0.230"
+notes = "Authorized by maintainer for yanked 1.0.229 replacement."
+
+[[audits.serde_derive]]
+who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
+criteria = "safe-to-deploy"
+delta = "1.0.229 -> 1.0.230"
+notes = "Authorized by maintainer for yanked 1.0.229 replacement."
+
+[[audits.serde_json]]
+who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
+criteria = "safe-to-deploy"
+delta = "1.0.154 -> 1.0.157"
+notes = "Authorized by maintainer for serde_json advisory fix (>=1.0.157)."
