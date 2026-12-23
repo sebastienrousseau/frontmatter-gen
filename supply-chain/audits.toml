@@ -576,6 +576,12 @@ criteria = "safe-to-deploy"
 delta = "1.53.2 -> 1.54.1"
 notes = "Delta 1.53.2 -> 1.54.1 (286 files, +10318/-2639; 280 .rs files): includes the 1.53.3 AsyncFd I/O-safety fix (RUSTSEC-2026-0386), FileTimes/Semaphore/UnixStream additions, and 1.54.1 timer handle revert (#8692); no build.rs, runtime dependencies unchanged."
 
+[[audits.tokio]]
+who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
+criteria = "safe-to-deploy"
+delta = "1.54.1 -> 1.54.2"
+notes = "Reviewed 1.54.1 -> 1.54.2 diff (16 files): unwind-safety drop guards in task harness, current_thread DriverGuard, LocalSet waker catch_unwind, and io_uring drop cleanup; no build.rs or dependency changes."
+
 [[audits.tokio-macros]]
 who = "Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>"
 criteria = "safe-to-deploy"
