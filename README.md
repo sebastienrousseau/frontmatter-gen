@@ -280,6 +280,9 @@ fmg extract post.md --format yaml
 fmg validate post.md --required title,date
 ```
 
+`make install` in a clone installs `fmg` with its manual pages (`man fmg`);
+it takes `PREFIX` and `DESTDIR`. `cargo install` cannot install them.
+
 ---
 
 ## Static site generation

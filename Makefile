@@ -17,11 +17,21 @@
 #   make examples  — run every example to completion
 #   make bench-smoke — compile and run each bench once, no measurement
 #   make versions  — every version-bearing file agrees with Cargo.toml
+#   make man       — write the manual pages of fmg to target/man
+#   make install   — install fmg and its manual pages under PREFIX
+#   make uninstall — remove what install put there
+#   make man-check — install into an empty folder and check the pages
 #   make sbom      — generate a software bill of materials
 #   make demo      — regenerate .github/demo.gif via VHS
 #   make clean     — remove build artifacts
 
-.PHONY: all check clippy test fmt lint deny vet audit doc coverage miri fuzz examples bench-smoke versions sbom demo clean
+.PHONY: all check clippy test fmt lint deny vet audit doc coverage miri fuzz examples bench-smoke versions sbom demo clean \
+        man install uninstall man-check
+
+PREFIX  ?= /usr/local
+BINDIR  ?= $(PREFIX)/bin
+MANDIR  ?= $(PREFIX)/share/man/man1
+INSTALL ?= install
 
 all: check clippy test
 
@@ -93,6 +103,27 @@ bench-smoke:
 
 versions:
 	./scripts/verify-release-versions.sh
+
+# The pages come from the definition of the command line
+# (examples/gen_man.rs); nothing generated is committed.
+man:
+	rm -rf target/man
+	cargo run --quiet --locked --features cli --example gen_man -- target/man
+
+install: man
+	cargo build --release --locked --features cli --bin fmg
+	$(INSTALL) -d "$(DESTDIR)$(BINDIR)" "$(DESTDIR)$(MANDIR)"
+	$(INSTALL) -m 755 target/release/fmg "$(DESTDIR)$(BINDIR)/fmg"
+	$(INSTALL) -m 644 target/man/*.1 "$(DESTDIR)$(MANDIR)"
+
+uninstall:
+	rm -f "$(DESTDIR)$(BINDIR)/fmg" "$(DESTDIR)$(MANDIR)/fmg.1" \
+	  "$(DESTDIR)$(MANDIR)"/fmg-*.1
+
+man-check:
+	rm -rf target/stage
+	$(MAKE) DESTDIR=target/stage PREFIX=/usr install
+	./scripts/check-man.sh target/stage/usr
 
 sbom:
 	cargo tree --edges normal --prefix depth --format '{p} {l}' > SBOM.txt

@@ -16,10 +16,10 @@
 //!
 //! ```bash
 //! # Extract frontmatter
-//! cargo run --features="cli" extract input.md --format yaml
+//! fmg extract input.md --format yaml
 //!
 //! # Validate frontmatter
-//! cargo run --features="cli" validate input.md --required title,date
+//! fmg validate input.md --required title,date
 //! ```
 
 use anyhow::{Context, Result};
@@ -30,7 +30,13 @@ use crate::{extract, to_format, Format};
 
 /// Command line arguments parser
 #[derive(Parser, Debug)]
-#[command(author, version, about, long_about = None)]
+#[command(
+    name = "fmg",
+    author,
+    version,
+    about = "Extract and check the front matter of Markdown files",
+    long_about = None
+)]
 pub struct Cli {
     #[command(subcommand)]
     command: Commands,
@@ -49,7 +55,8 @@ enum Commands {
         #[arg(short, long, default_value = "yaml")]
         format: String,
 
-        /// Output file path (optional)
+        /// Output file path; without it, the log on the standard
+        /// error shows the result
         #[arg(short, long)]
         output: Option<PathBuf>,
     },

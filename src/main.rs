@@ -183,7 +183,18 @@ fn setup_logging() {
 /// Returns an error if command parsing or execution fails.
 async fn execute_command() -> Result<()> {
     let args = collect_args();
-    execute_command_with_args(&args).await
+    execute_command_with_args(&args)
+        .await
+        .or_else(print_requested_text)
+}
+
+/// Prints the text of `--help` or `--version`, which clap hands over as
+/// an error; any other error stays one.
+fn print_requested_text(error: anyhow::Error) -> Result<()> {
+    match error.downcast_ref::<clap::Error>() {
+        Some(text) if !text.use_stderr() => Ok(text.print()?),
+        _ => Err(error),
+    }
 }
 
 /// Dispatches CLI or SSG execution for the provided argument vector.
@@ -363,7 +374,7 @@ mod tests {
         let result = execute_command().await;
         assert!(result.is_err());
 
-        // Test with help command
+        // The help text is an answer, not an error
         env::set_var("CARGO_PKG_VERSION", "0.1.0");
         TEST_ARGS.with(|cell| {
             *cell.borrow_mut() =
@@ -372,7 +383,7 @@ mod tests {
         env::set_var("CARGO_PKG_NAME", "frontmatter-gen");
 
         let result = execute_command().await;
-        assert!(result.is_err());
+        assert!(result.is_ok());
 
         TEST_ARGS.with(|cell| {
             *cell.borrow_mut() = None;

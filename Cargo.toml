@@ -47,6 +47,8 @@ include = [
     "/build.rs",
     "/Cargo.toml",
     "/examples/**",
+    "/scripts/check-man.sh",
+    "/tests/fmg_help.rs",
     "/README.md",
     "/src/**",
 ]
@@ -118,6 +120,7 @@ url = { version = "2.5.9", optional = true }
 # -----------------------------------------------------------------------------
 
 [dev-dependencies]
+clap_mangen = "0.3.4"        # The manual pages (examples/gen_man.rs)
 criterion = "0.8.2"
 env_logger = "0.11.5"        # Examples that demonstrate logging
 pretty_assertions = "1.4.1"
@@ -143,6 +146,11 @@ path = "examples/fenced_examples.rs"
 [[example]]
 name = "frontmatter"
 path = "examples/frontmatter_examples.rs"
+
+[[example]]
+name = "gen_man"
+path = "examples/gen_man.rs"
+required-features = ["cli"]
 
 [[example]]
 name = "lib"

@@ -198,6 +198,9 @@ jobs:
       - run: ./scripts/verify-release-versions.sh
       # Docs that run: an example that stops working fails the build.
       - run: make examples
+      # Installs into an empty folder and fails when fmg has no manual
+      # page there, or when man has a warning about one.
+      - run: make man-check
       # Benches stay compiling and runnable; no measurement is asserted.
       - run: cargo bench --all-features -- --test
       - name: rustdoc with warnings denied

@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **`fmg` has manual pages**: `man fmg`, `man fmg-extract` and
+  `man fmg-validate`. `make man` writes them from the definition of the
+  command line. `make install` and `make uninstall` are new, take
+  `PREFIX` and `DESTDIR`, and include the pages; `make man-check`, which
+  CI runs, installs into an empty folder and fails when a page is
+  missing or `man` warns.
+
+### Fixed
+
+- `fmg --help` and `fmg --version` print to the standard output and end
+  with 0. They logged their text as an error and ended with 1.
+- `fmg --help` names the program `fmg`, not `frontmatter-gen`, and says
+  where `fmg extract` without `--output` shows its result.
+
 ### Changed
 
 - **The API docs are served by Cloudflare
