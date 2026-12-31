@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.20] - Unreleased
+
 ### Added
 
 - **`fmg` has manual pages**: `man fmg`, `man fmg-extract` and
@@ -18,10 +20,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **`fmg extract` prints the front matter to the standard output** when
+  there is no `--output`, so `fmg extract post.md --format json | jq`
+  works. It wrote the result into the log on the standard error, between
+  its messages, and nothing at all with `RUST_LOG=off`. Messages stay on
+  the standard error, and the rest of the file is no longer logged.
 - `fmg --help` and `fmg --version` print to the standard output and end
   with 0. They logged their text as an error and ended with 1.
-- `fmg --help` names the program `fmg`, not `frontmatter-gen`, and says
-  where `fmg extract` without `--output` shows its result.
+- `fmg --help` names the program `fmg`, not `frontmatter-gen`.
 
 ### Changed
 
@@ -33,6 +39,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **The API docs move to docs.frontmatter-gen.com**, the `docs.` host
   every project's documentation now uses. doc.frontmatter-gen.com
   answers with a 301 to the same path on docs.frontmatter-gen.com.
+- Dependencies: tokio 1.55.1, which no longer needs `parking_lot`,
+  thiserror 2.0.27 and uuid 1.30.0 (Dependabot #99), and the
+  taiki-e/install-action 2.91.11 update (#100). Swatinem/rust-cache is
+  pinned to its release 2.9.3, not to a commit between releases.
 
 ## [0.0.19] - Unreleased
 

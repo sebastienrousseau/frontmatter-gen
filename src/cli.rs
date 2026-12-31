@@ -24,7 +24,7 @@
 
 use anyhow::{Context, Result};
 use clap::{Parser, Subcommand};
-use std::path::PathBuf;
+use std::{io::Write, path::PathBuf};
 
 use crate::{extract, to_format, Format};
 
@@ -55,8 +55,8 @@ enum Commands {
         #[arg(short, long, default_value = "yaml")]
         format: String,
 
-        /// Output file path; without it, the log on the standard
-        /// error shows the result
+        /// Output file path; without it, the standard output shows
+        /// the result
         #[arg(short, long)]
         output: Option<PathBuf>,
     },
@@ -124,7 +124,7 @@ async fn process_extract(
         })?;
 
     // Extract frontmatter
-    let (frontmatter, remaining) = extract(&content)
+    let (frontmatter, _) = extract(&content)
         .with_context(|| "Failed to extract frontmatter")?;
 
     // Convert to specified format
@@ -144,29 +144,26 @@ async fn process_extract(
         .with_context(|| "Failed to format frontmatter")?;
 
     // Handle output
-    if let Some(output_path) = output {
-        tokio::fs::write(output_path, formatted)
-            .await
-            .with_context(|| {
-                format!(
-                    "Failed to write to output file: {}",
-                    output_path.display()
-                )
-            })?;
-        log::info!(
-            "Frontmatter extracted to `{}`",
-            output_path.display()
-        );
-    } else {
-        log::info!(
-            "Extracted Frontmatter as {}\n\n{}\n\n",
-            output_format,
-            formatted
-        );
-        log::info!("Remaining Markdown Content\n\n{}\n\n", remaining);
-    }
+    let Some(output_path) = output else {
+        return print_text(&formatted);
+    };
+    tokio::fs::write(output_path, formatted)
+        .await
+        .with_context(|| {
+            format!(
+                "Failed to write to output file: {}",
+                output_path.display()
+            )
+        })?;
+    log::info!("Frontmatter extracted to `{}`", output_path.display());
 
     Ok(())
+}
+
+/// Prints `text` to the standard output, with one line break at its end.
+fn print_text(text: &str) -> Result<()> {
+    writeln!(std::io::stdout(), "{}", text.trim_end_matches('\n'))
+        .context("Failed to write to the standard output")
 }
 
 /// Process validate command
@@ -217,7 +214,6 @@ async fn process_validate(
 mod tests {
     use super::*;
     use std::fs::File;
-    use std::io::Write;
     use tempfile::tempdir;
 
     // Tests for process_extract function

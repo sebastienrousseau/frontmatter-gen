@@ -2,15 +2,11 @@
 # cargo-vet imports lock
 
 [[unpublished.frontmatter-gen]]
-version = "0.0.17"
-audited_as = "0.0.12"
-
-[[unpublished.frontmatter-gen]]
-version = "0.0.18"
-audited_as = "0.0.12"
-
-[[unpublished.frontmatter-gen]]
 version = "0.0.19"
+audited_as = "0.0.18"
+
+[[unpublished.frontmatter-gen]]
+version = "0.0.20"
 audited_as = "0.0.18"
 
 [[publisher.anyhow]]
@@ -268,8 +264,8 @@ user-login = "hsivonen"
 user-name = "Henri Sivonen"
 
 [[publisher.uuid]]
-version = "1.29.3"
-when = "2026-11-17"
+version = "1.30.0"
+when = "2026-12-22"
 user-id = 3204
 user-login = "KodrAus"
 user-name = "Ashley Mannix"
