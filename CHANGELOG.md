@@ -41,7 +41,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   answers with a 301 to the same path on docs.frontmatter-gen.com.
 - Dependencies: tokio 1.55.1, which no longer needs `parking_lot`,
   thiserror 2.0.27 and uuid 1.30.0 (Dependabot #99), and the
-  Swatinem/rust-cache and taiki-e/install-action updates (#100).
+  taiki-e/install-action 2.91.11 update (#100). Swatinem/rust-cache is
+  pinned to its release 2.9.3, not to a commit between releases.
 
 ## [0.0.19] - Unreleased
 
