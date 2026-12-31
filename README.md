@@ -62,7 +62,7 @@
 
 ```toml
 [dependencies]
-frontmatter-gen = "0.0.19"
+frontmatter-gen = "0.0.20"
 ```
 
 Or from the command line:
@@ -279,6 +279,10 @@ cargo install frontmatter-gen --features cli
 fmg extract post.md --format yaml
 fmg validate post.md --required title,date
 ```
+
+Without `--output`, `fmg extract` prints the front matter to the standard
+output. Messages go to the standard error; `RUST_LOG=error` leaves only
+errors.
 
 `make install` in a clone installs `fmg` with its manual pages (`man fmg`);
 it takes `PREFIX` and `DESTDIR`. `cargo install` cannot install them.

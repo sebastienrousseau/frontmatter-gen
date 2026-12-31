@@ -37,6 +37,12 @@ How much to log on the standard error:
 The default is
 .BR debug .
 .SH EXAMPLES
+Print the front matter of a page, without log lines:
+.PP
+.EX
+$ RUST_LOG=error fmg extract post.md
+.EE
+.PP
 Write the front matter of a page to a JSON file:
 .PP
 .EX
