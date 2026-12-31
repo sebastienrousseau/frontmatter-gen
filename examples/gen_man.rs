@@ -73,6 +73,9 @@ fn write_page(
     let has_commands = cmd.has_subcommands();
     let man = Man::new(cmd)
         .source(concat!("fmg ", env!("CARGO_PKG_VERSION")))
+        // clap_mangen does not quote an empty date, and man would take the
+        // source for it.
+        .date(" ")
         .manual("User Commands");
     let mut page = Vec::new();
     man.render_title(&mut page)?;
